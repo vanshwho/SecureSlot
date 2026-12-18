@@ -1,28 +1,9 @@
-# Environment secrets
-.env
-.env.*
-
-!.env.example
-
-# Composer dependencies
 /vendor/
-
-# Logs
-*.log
-/storage/logs/
-
-# Cache
-/storage/cache/
-
-# Uploaded files
+.env
+.phpunit.cache/
+.phpunit.result.cache
 /public/uploads/*
 !/public/uploads/.gitkeep
-
-# IDE files
-.vscode/
-.idea/
-
-# OS files
+*.log
 .DS_Store
 Thumbs.db
-desktop.ini

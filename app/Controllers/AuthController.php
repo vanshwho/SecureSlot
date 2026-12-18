@@ -251,7 +251,7 @@ final class AuthController
 
         Session::flash('success', 'Welcome back, ' . $user['name'] . '!');
 
-        return Response::redirect('/');
+        return Response::redirect($user['role'] === 'admin' ? '/admin' : '/my-bookings');
     }
 
     public function logout(

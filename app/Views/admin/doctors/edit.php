@@ -1,0 +1,1 @@
+<h1 class="h2 mb-4">Edit doctor</h1><form method="POST" action="/admin/doctors/<?= (int)$doctor['id'] ?>" class="card card-body shadow-sm border-0" style="max-width:760px"><input type="hidden" name="_token" value="<?= \App\Core\View::escape($csrfToken) ?>"><?php require __DIR__.'/_form.php'; ?><button class="btn btn-primary">Save changes</button></form>

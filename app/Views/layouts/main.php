@@ -17,8 +17,13 @@
 
         <div class="d-flex align-items-center gap-3">
 
+            <a href="/doctors" class="btn btn-link text-white text-decoration-none">Doctors</a>
             <?php if (\App\Core\Session::check()): ?>
-
+                <?php if (\App\Core\Session::user()['role'] === 'admin'): ?>
+                    <a href="/admin" class="btn btn-link text-white text-decoration-none">Admin</a>
+                <?php else: ?>
+                    <a href="/my-bookings" class="btn btn-link text-white text-decoration-none">My appointments</a>
+                <?php endif; ?>
                 <span class="navbar-text text-white">
                     Hello,
                     <?= \App\Core\View::escape(

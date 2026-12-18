@@ -1,0 +1,1 @@
+<h1 class="h2 mb-4">Add doctor</h1><form method="POST" action="/admin/doctors" class="card card-body shadow-sm border-0" style="max-width:760px"><input type="hidden" name="_token" value="<?= \App\Core\View::escape($csrfToken) ?>"><?php require __DIR__.'/_form.php'; ?><button class="btn btn-primary">Create doctor</button></form>
