@@ -1,0 +1,28 @@
+# Environment secrets
+.env
+.env.*
+
+!.env.example
+
+# Composer dependencies
+/vendor/
+
+# Logs
+*.log
+/storage/logs/
+
+# Cache
+/storage/cache/
+
+# Uploaded files
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
