@@ -9,6 +9,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Router;
 use App\Core\View;
+use App\Core\Session;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -22,7 +23,7 @@ if (!is_file($dotenvPath)) {
 }
 
 Dotenv\Dotenv::createImmutable($root)->load();
-
+Session::start();
 $config = require $root . '/config/app.php';
 Config::load($config);
 date_default_timezone_set((string) Config::get('timezone', 'Asia/Kolkata'));
