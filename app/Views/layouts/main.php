@@ -10,12 +10,69 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand fw-semibold" href="/">SecureSlot</a>
-        <span class="navbar-text text-white-50">Clinic appointments, made simpler</span>
+
+        <a class="navbar-brand fw-semibold" href="/">
+            SecureSlot
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <?php if (\App\Core\Session::check()): ?>
+
+                <span class="navbar-text text-white">
+                    Hello,
+                    <?= \App\Core\View::escape(
+                        \App\Core\Session::user()['name']
+                    ) ?>
+                </span>
+
+                <form method="POST" action="/logout" class="m-0">
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="<?= \App\Core\View::escape(
+                            \App\Core\Csrf::token()
+                        ) ?>"
+                    >
+
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        Logout
+                    </button>
+                </form>
+
+            <?php else: ?>
+
+                <a href="/login" class="btn btn-outline-light btn-sm">
+                    Login
+                </a>
+
+                <a href="/register" class="btn btn-light btn-sm">
+                    Register
+                </a>
+
+            <?php endif; ?>
+
+        </div>
     </div>
 </nav>
 <main class="container py-5">
+
+    <?php if ($success = \App\Core\Session::getFlash('success')): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <?= \App\Core\View::escape($success) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($error = \App\Core\Session::getFlash('error')): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <?= \App\Core\View::escape($error) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
     <?= $content ?>
+
 </main>
 <footer class="border-top py-4">
     <div class="container small text-secondary">SecureSlot · Built with PHP and MySQL</div>
